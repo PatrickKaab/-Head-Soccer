@@ -31,7 +31,7 @@ function resetPositions(){
 function resetMatch(){
   score=[0,0]; timeLeft=90; elapsed=0; ended=false; running=false;
   scoreEl[0].textContent='0';scoreEl[1].textContent='0';timerEl.textContent='90';
-  resetPositions();messageEl.textContent='PRONTO?';startBtn.hidden=false;
+  resetPositions();messageEl.textContent='PRONTO?';startBtn.textContent='JOGAR';startBtn.hidden=false;
 }
 function startMatch(){
   if(ended) resetMatch();
@@ -58,13 +58,13 @@ function update(dt){
   });
   ball.vy+=1050*dt;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
   if(ball.y+ball.r>GROUND){ball.y=GROUND-ball.r;ball.vy*=-.58;ball.vx*=.985;if(Math.abs(ball.vy)<45)ball.vy=0}
+  // Verifica o gol antes de rebater a bola nas laterais.
+  if(ball.x<=ball.r&&ball.y>GROUND-150){goal(1);return}
+  if(ball.x>=W-ball.r&&ball.y>GROUND-150){goal(0);return}
   if(ball.x-ball.r<0){ball.x=ball.r;ball.vx=Math.abs(ball.vx)*.8}
   if(ball.x+ball.r>W){ball.x=W-ball.r;ball.vx=-Math.abs(ball.vx)*.8}
   collidePlayerBall(player,dt,true);collidePlayerBall(cpu,dt,false);
   ball.vx*=Math.pow(.992,dt*60);ball.vx=Math.max(-850,Math.min(850,ball.vx));
-  // Gol só é validado quando a bola atravessa a linha dentro da abertura.
-  if(ball.x<18&&ball.y>GROUND-150)goal(1);
-  if(ball.x>W-18&&ball.y>GROUND-150)goal(0);
 }
 function moveHuman(p,dt){
   const dir=(keys.left?-1:0)+(keys.right?1:0);
