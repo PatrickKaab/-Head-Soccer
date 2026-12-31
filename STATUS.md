@@ -1,17 +1,14 @@
 # Estado atual
 
-## Versão
-0.1.0 — estrutura inicial.
+## 0.2.0 — primeiro protótipo de partida
+- Arena desenhada em canvas.
+- Jogador controlável e adversário simples.
+- Bola com gravidade e colisão básica.
+- Gols, placar e cronômetro.
+- Controles touch e teclado.
 
-## Implementado
-- Página HTML mobile-first.
-- Estilo base responsivo.
-- Inicialização JavaScript via módulos ES.
-- Configuração central.
-- Documentação inicial.
-
-## Ainda não implementado
-- Partida, física, jogadores e bola.
-- Controles touch.
-- IA, habilidades, animações, áudio e menus.
-- Seleção de personagens e arenas.
+## Limitações conhecidas
+- Arte provisória desenhada em canvas.
+- Física e IA ainda básicas.
+- Sem seleção de personagens, habilidades, áudio ou menus completos.
+- Requer teste real em Android para ajustar proporções e controles.

@@ -2,24 +2,37 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#101820">
-  <title>Head Soccer</title>
+  <title>Head Soccer — Protótipo</title>
   <link rel="stylesheet" href="game.css">
 </head>
 <body>
-  <main id="app" class="app">
+  <main class="app">
     <header class="topbar">
-      <span class="brand">HEAD SOCCER</span>
-      <span class="build">PROTÓTIPO 0.1</span>
+      <div class="brand">HEAD SOCCER</div>
+      <div class="scoreboard">
+        <span id="playerScore">0</span><span class="dash">:</span><span id="cpuScore">0</span>
+        <span id="timer">90</span>
+      </div>
+      <button id="restart" class="restart">REINICIAR</button>
     </header>
-    <section class="screen" aria-label="Tela principal do jogo">
-      <div class="arena" id="arena">
-        <div class="arena-label">BASE DO JOGO</div>
-        <p>Estrutura inicial carregada.</p>
-        <p class="hint">A próxima etapa será implementar a partida e os controles mobile.</p>
+    <section class="game-wrap">
+      <canvas id="game" aria-label="Partida de futebol arcade"></canvas>
+      <div id="message" class="message">TOQUE EM JOGAR</div>
+      <button id="start" class="start">JOGAR</button>
+    </section>
+    <section class="controls" aria-label="Controles">
+      <div class="move-controls">
+        <button class="control" data-control="left" aria-label="Mover para esquerda">◀</button>
+        <button class="control" data-control="right" aria-label="Mover para direita">▶</button>
+      </div>
+      <div class="action-controls">
+        <button class="control jump" data-control="jump">PULAR</button>
+        <button class="control kick" data-control="kick">CHUTE</button>
       </div>
     </section>
+    <footer>Use ◀ ▶ para correr, PULAR para saltar e CHUTE perto da bola.</footer>
   </main>
   <script type="module" src="main.js"></script>
 </body>

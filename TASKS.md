@@ -1,9 +1,7 @@
 # Próximas tarefas
 
-1. Definir e implementar a área de jogo em canvas.
-2. Criar o loop principal e controle de tempo.
-3. Implementar jogador, bola e colisões básicas.
-4. Adicionar controles touch adequados ao modo paisagem.
-5. Criar uma partida local funcional e iterar com testes no Android.
-
-Cada tarefa deve ser concluída e registrada antes de iniciar outra.
+1. Testar o protótipo no Android em orientação horizontal.
+2. Ajustar física da bola, colisões e detecção de gols.
+3. Melhorar comportamento e dificuldade do adversário.
+4. Refinar personagens, arena e feedback visual.
+5. Separar sistemas em módulos quando a base estiver validada.
